@@ -24,7 +24,6 @@ import {
   UsersControllerServiceProxy,
 } from 'shared/service-proxies/service-proxies';
 import decode from 'jwt-decode';
-import { environment } from 'environments/environment';
 @Component({
   selector: 'app-ia-dashboard',
   templateUrl: './ia-dashboard.component.html',
@@ -491,8 +490,7 @@ export class IaDashboardComponent implements OnInit {
         0,
         [],
         0,
-        0,
-        environment.apiKey1,
+        0
       )
       .subscribe((res: any) => {
         this.climateactions = res.items;
@@ -524,8 +522,7 @@ export class IaDashboardComponent implements OnInit {
           sectorId,
           projectApprovalStatusId,
           ndcId,
-          subNdcId,
-          environment.apiKey1,
+          subNdcId
         )
         .subscribe((a) => {
           this.activeprojectsload = [];

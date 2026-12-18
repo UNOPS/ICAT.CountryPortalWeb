@@ -128,8 +128,7 @@ export class ReviewDataComponent implements OnInit {
         0,
         '',
         '',
-        this.userName,
-        environment.apiKey1,
+        this.userName
       )
       .subscribe((res: any) => {
         for (const a of res.items) {
@@ -266,8 +265,7 @@ export class ReviewDataComponent implements OnInit {
           climateActionId,
           year,
           type,
-          this.userName,
-          environment.apiKey1,
+          this.userName
         )
         .subscribe((a) => {
           if (a) {

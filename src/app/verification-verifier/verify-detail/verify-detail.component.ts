@@ -20,7 +20,6 @@ import {
   ParameterVerifierAcceptance,
 } from 'shared/service-proxies/service-proxies';
 import { VerificationService } from 'shared/verification-service';
-import { environment } from 'environments/environment';
 
 @Component({
   selector: 'verify-detail-detail',
@@ -265,8 +264,7 @@ export class VerifyDetailComponent implements OnInit {
         this.assessmentYear.assessment.id,
         this.assesMentYearId,
         isCalculate,
-        'verify',
-        environment.apiKey1
+        'verify'
       )
       .subscribe((res) => {
         this.assessmentResult = res;

@@ -188,8 +188,7 @@ export class ProposeProjectListComponent implements OnInit, AfterViewInit {
           projectApprovalStatusId,
           currentProgress,
           Active,
-          this.sectorId,
-          environment.apiKey1,
+          this.sectorId
         )
         .subscribe((a) => {
           this.climateactions = a.items;

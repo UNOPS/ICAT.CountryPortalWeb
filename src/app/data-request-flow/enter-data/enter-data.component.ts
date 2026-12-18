@@ -141,8 +141,7 @@ export class EnterDataComponent implements OnInit, AfterViewInit {
         '',
         0,
         '',
-        this.userName,
-        environment.apiKey1,
+        this.userName
       )
       .subscribe((res: any) => {
         for (const a of res.items) {
@@ -242,8 +241,7 @@ export class EnterDataComponent implements OnInit, AfterViewInit {
           filtertext,
           climateActionId,
           year,
-          this.userName,
-          environment.apiKey1,
+          this.userName
         )
         .subscribe((a) => {
           if (a) {
