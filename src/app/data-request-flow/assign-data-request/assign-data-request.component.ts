@@ -20,7 +20,6 @@ import {
   ServiceProxy,
   UsersControllerServiceProxy,
 } from 'shared/service-proxies/service-proxies';
-import { environment } from 'environments/environment';
 
 @Component({
   selector: 'app-assign-data-request',
@@ -94,7 +93,7 @@ export class AssignDataRequestComponent implements OnInit, AfterViewInit {
     filter2.push('projectApprovalStatus.id||$eq||' + 5);
 
     this.parameterProxy
-      .getAssignDateRequest(0, 0, '', 0, this.userName, environment.apiKey1)
+      .getAssignDateRequest(0, 0, '', 0, this.userName)
       .subscribe((res) => {
         for (const a of res.items) {
           if (a.parameterId.Assessment !== null) {
@@ -163,8 +162,7 @@ export class AssignDataRequestComponent implements OnInit, AfterViewInit {
           this.rows,
           filtertext,
           climateActionId,
-          this.userName,
-          environment.apiKey1,
+          this.userName
         )
         .subscribe((a) => {
           if (a) {

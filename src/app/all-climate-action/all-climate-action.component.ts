@@ -7,7 +7,6 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { LazyLoadEvent } from 'primeng/api';
-import { environment } from 'environments/environment';
 import {
   Project,
   ProjectApprovalStatus,
@@ -133,8 +132,7 @@ export class AllClimateActionComponent implements OnInit, AfterViewInit {
         statusId,
         projectApprovalStatusId,
         currentProgress,
-        this.sectorId,
-        environment.apiKey1,
+        this.sectorId
       )
       .subscribe((a) => {
         this.climateactions = a.items;
@@ -175,8 +173,7 @@ export class AllClimateActionComponent implements OnInit, AfterViewInit {
           statusId,
           projectApprovalStatusId,
           currentProgress,
-          this.sectorId,
-          environment.apiKey1,
+          this.sectorId
         )
         .subscribe((a) => {
           this.loading = false

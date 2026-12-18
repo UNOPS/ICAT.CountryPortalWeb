@@ -19,7 +19,6 @@ import {
   SubNdc,
 } from 'shared/service-proxies/service-proxies';
 import decode from 'jwt-decode';
-import { environment } from 'environments/environment';
 import { debounceTime } from 'rxjs/operators';
 
 @Component({
@@ -265,7 +264,7 @@ export class CASADashboardComponent implements OnInit {
   macGrapsForAntes: string[][] = [];
   ngOnInit(): void {
 
-    this.climateactionserviceproxy.getProjectsForCountryAndSectorAdminsprojectApprovalStatusWise(0, 0, 0, ['1 ', '5'], 0, 0, environment.apiKey1)
+    this.climateactionserviceproxy.getProjectsForCountryAndSectorAdminsprojectApprovalStatusWise(0, 0, 0, ['1 ', '5'], 0, 0)
       .subscribe((res => {
 
         this.projects = res.items;
@@ -579,8 +578,7 @@ export class CASADashboardComponent implements OnInit {
         sectorId,
         projectApprovalStatusId,
         ndcId,
-        subNdcId,
-        environment.apiKey1)
+        subNdcId)
 
       .subscribe((a) => {
         this.activeprojectsload = [];

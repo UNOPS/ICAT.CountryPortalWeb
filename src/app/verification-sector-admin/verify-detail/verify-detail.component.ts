@@ -22,7 +22,6 @@ import {
   VerificationDetail,
   ParameterVerifierAcceptance,
 } from 'shared/service-proxies/service-proxies';
-import { environment } from 'environments/environment';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { VerificationActionDialogComponent } from '../verification-action-dialog/verification-action-dialog.component';
 
@@ -273,8 +272,7 @@ export class VerifyDetailSectorAdminComponent implements OnInit {
         this.assessmentYear.assessment.id,
         this.assesMentYearId,
         isCalculate,
-        'sec-admin',
-        environment.apiKey1
+        'sec-admin'
       )
       .subscribe((res) => {
         this.assessmentResult = res;

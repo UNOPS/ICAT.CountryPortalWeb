@@ -1,8 +1,7 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuAlityCheckStatus } from 'app/Model/QuAlityCheckStatus.enum';
-import { environment } from 'environments/environment';
 import { MessageService } from 'primeng/api';
 import {
   AssessmentControllerServiceProxy,
@@ -18,6 +17,7 @@ import {
   ServiceProxy,
   VerificationDetail,
   ParameterVerifierAcceptance,
+  CalculationEngineControllerServiceProxy,
 } from 'shared/service-proxies/service-proxies';
 import { openStoredResourceUrl } from 'app/shared/authenticated-download.util';
 
@@ -120,6 +120,7 @@ export class QualityCheckDetailComponent implements OnInit {
   verificationList: VerificationDetail[]
 
   constructor(
+    private calculationEngineProxy: CalculationEngineControllerServiceProxy,
     private route: ActivatedRoute,
     private proxy: ServiceProxy,
     private assessmentProxy: AssessmentControllerServiceProxy,
@@ -302,7 +303,6 @@ export class QualityCheckDetailComponent implements OnInit {
         this.assesMentYearId,
         isCalculate,
         '',
-        environment.apiKey1
         // true
       )
       .subscribe((res) => {
@@ -534,9 +534,8 @@ export class QualityCheckDetailComponent implements OnInit {
           },
         };
 
-        let macUrl = environment.baseUrlMac;
-        let headers = new HttpHeaders().set('api-key', environment.apiKey1);
-        this.httpClient.post<any>(macUrl, this.macValue, { 'headers': headers }).subscribe(
+        this.calculationEngineProxy
+          .calculateMac(this.macValue).subscribe(
           (res) => {
             this.macResult = res;
 

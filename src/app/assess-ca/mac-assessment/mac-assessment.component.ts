@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {
   Component,
   Input,
@@ -21,8 +21,8 @@ import {
   AssessmentResultControllerServiceProxy,
   AssessmentResult,
   ProjectApprovalStatus,
+  CalculationEngineControllerServiceProxy,
 } from 'shared/service-proxies/service-proxies';
-import { environment } from 'environments/environment';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-mac-assessment',
@@ -143,6 +143,7 @@ export class MacAssessmentComponent implements OnInit, AfterViewInit {
 
   isDisableSaveButton = false;
   constructor(
+    private calculationEngineProxy: CalculationEngineControllerServiceProxy,
     private serviceProxy: ServiceProxy,
     private cdr: ChangeDetectorRef,
     private messageService: MessageService,
@@ -640,14 +641,8 @@ export class MacAssessmentComponent implements OnInit, AfterViewInit {
 
                   this.createdMacAssessmentYearId = this.createdMacAssessmentYear.id;
 
-                  const macUrl = environment.baseUrlMac;
-                  const headers = new HttpHeaders().set(
-                    'api-key',
-                    environment.apiKey1,
-                  );
-
-                  this.httpClient
-                    .post<any>(macUrl, this.macValue, { headers: headers })
+                  this.calculationEngineProxy
+                    .calculateMac(this.macValue)
                     .subscribe((res) => {
                       this.result = res;
 

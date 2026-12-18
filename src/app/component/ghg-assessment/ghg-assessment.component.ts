@@ -31,6 +31,7 @@ import {
   Country,
   ProjectControllerServiceProxy,
   ParameterRequestControllerServiceProxy,
+  CalculationEngineControllerServiceProxy,
 } from 'shared/service-proxies/service-proxies';
 import Parameter from 'app/Model/parameter';
 import ParameterSections from 'app/Model/parameter-sections';
@@ -40,8 +41,7 @@ import { NgForm } from '@angular/forms';
 import { ProjectIndicaters } from 'app/Model/projection-indicaters.enum';
 import { EasyofuseDatacollection } from 'app/Model/easy-of-use-data-Collection.enum';
 import { HttpClient, HttpHandler } from '@angular/common/http';
-import { environment } from 'environments/environment';
-import { empty, Observable } from 'rxjs';
+import { empty, Observable, of } from 'rxjs';
 import { MessageService, SelectItem } from 'primeng/api';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MethodologyControllerServiceProxy, } from 'shared/service-proxies/service-proxies';
@@ -340,6 +340,7 @@ export class GhgAssessmentComponent implements OnInit {
   project: Project;
 
   constructor(
+    private calculationEngineProxy: CalculationEngineControllerServiceProxy,
     private methodologyProxy: MethodologyControllerServiceProxy,
     private router: Router,
     private route1: ActivatedRoute,
@@ -943,19 +944,8 @@ export class GhgAssessmentComponent implements OnInit {
   }
 
   getMethodologyParam(): Observable<any> {
-    const Url =
-      environment.baseUrlJsonFile + '/' + this.selectedMethodology?.name;
-    const headers = new HttpHeaders().set('api-key', environment.apiKey1);
-    const file = undefined;
-    return this.http.get(Url, { headers: headers });
-  }
-
-  postParamToCalculation(parameters: any): Observable<any> {
-    const Url = environment.baseUrlJsonFile + '/methodology';
-    const headers = new HttpHeaders().set('api-key', environment.apiKey1);
-    const file = undefined;
-
-    return this.http.post(Url, parameters, { headers: headers });
+    const name = this.selectedMethodology?.name;
+    return name ? this.calculationEngineProxy.getMethodologyFile(name) : of(undefined);
   }
 
   changeProjectVehicle() {
@@ -3212,8 +3202,7 @@ export class GhgAssessmentComponent implements OnInit {
             assessmentId,
             assesYear[0].ay_id,
             true,
-            '',
-            environment.apiKey1,
+            ''
           )
           .subscribe((res) => {});
       });

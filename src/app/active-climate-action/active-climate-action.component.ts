@@ -7,7 +7,6 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { LazyLoadEvent } from 'primeng/api';
-import { environment } from 'environments/environment';
 
 import {
   Assessment,
@@ -170,8 +169,7 @@ export class ActiveClimateActionComponent implements OnInit, AfterViewInit {
           statusId,
           this.asseStatus,
           this.sectorId,
-          asseType,
-          environment.apiKey1,
+          asseType
         )
         .subscribe((a) => {
           this.climateactions = a.items;
