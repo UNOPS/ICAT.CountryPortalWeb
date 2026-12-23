@@ -91,14 +91,9 @@ The environment variables should be declared in the files `environment.prod.ts` 
 
 ## Default Users
 
-Some default users are provided for the application test. The `Admin` user can create, edit or delete new users.
+The default users (`country_admin` and `country_dct`) have no password until you set one. See "Default Users" in the CountryPortalService README.
 
-> We recommend deleting the default users before deploying the application to production.
-
-| Role                 | Username      | Password    | Description                          |
-| -------------------- | ------------- | ----------- | ------------------------------------ |
-| Country Admin        | country_admin | country1234 | User with administrative permissions |
-| Data Collection Team | country_dct   | country1234 | Normal user                          |
+> Delete the default users before deploying the application to production.
 
 ## Dependencies
 
